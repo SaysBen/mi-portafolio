@@ -171,7 +171,7 @@ export default function Home() {
             <div className="hero-in flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.15em] text-ink-400" style={d(0)}>
               <span className="flex items-center gap-2">
                 <span className="rec-dot h-2 w-2 rounded-full bg-cycle-400" aria-hidden="true" />
-                Ingeniero Físico · Titulado
+                Ingeniero Físico / Data Scientist
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin size={13} aria-hidden="true" /> {profile.location}
