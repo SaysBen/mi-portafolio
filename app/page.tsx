@@ -228,22 +228,31 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="hero-in relative mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-[21rem] lg:w-[21rem]" style={d(240)}>
+              <div className="hero-in relative mx-auto h-64 w-64 sm:h-80 sm:w-80 lg:h-[24rem] lg:w-[24rem]" style={d(240)}>
                 <div aria-hidden="true" className="spin-slow-reverse absolute inset-0 rounded-full border border-dashed border-white/15" />
-                <div aria-hidden="true" className="absolute inset-[7%] rounded-full border border-cycle-500/30" />
-                <div aria-hidden="true" className="spin-slow absolute inset-[7%]">
-                  <span className="absolute left-1/2 top-0 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink-950 sm:h-10 sm:w-10">
-                    <Image src="/uruboros-logo.png" alt="" width={40} height={40} className="h-7 w-7 invert sm:h-8 sm:w-8" />
-                  </span>
-                </div>
-                <div className="absolute inset-[15%] overflow-hidden rounded-full border border-white/10 bg-ink-800">
+                {/* El uróboros completo rodea la foto y gira lento (máscara del logo en verde cycle) */}
+                <div
+                  aria-hidden="true"
+                  className="spin-slow absolute -inset-[27.5%] bg-cycle-400/80"
+                  style={{
+                    WebkitMaskImage: "url(/uruboros-logo.png)",
+                    maskImage: "url(/uruboros-logo.png)",
+                    WebkitMaskSize: "contain",
+                    maskSize: "contain",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskPosition: "center",
+                    maskPosition: "center",
+                  }}
+                />
+                <div className="absolute inset-[22%] overflow-hidden rounded-full border border-white/10 bg-ink-800">
                   <Image
                     src={profile.photo}
                     alt={`Retrato de ${profile.name}`}
                     width={768}
                     height={1088}
                     priority
-                    sizes="(min-width: 1024px) 15rem, 11rem"
+                    sizes="(min-width: 1024px) 14rem, 10rem"
                     className="h-full w-full object-cover object-top grayscale-[35%]"
                   />
                 </div>
