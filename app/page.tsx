@@ -228,31 +228,47 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="hero-in relative mx-auto h-64 w-64 sm:h-80 sm:w-80 lg:h-[24rem] lg:w-[24rem]" style={d(240)}>
+              <div className="hero-in relative mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-[21rem] lg:w-[21rem]" style={d(240)}>
                 <div aria-hidden="true" className="spin-slow-reverse absolute inset-0 rounded-full border border-dashed border-white/15" />
-                {/* El uróboros completo rodea la foto y gira lento (máscara del logo en verde cycle) */}
-                <div
-                  aria-hidden="true"
-                  className="spin-slow absolute -inset-[27.5%] bg-cycle-400/80"
-                  style={{
-                    WebkitMaskImage: "url(/uruboros-logo.png)",
-                    maskImage: "url(/uruboros-logo.png)",
-                    WebkitMaskSize: "contain",
-                    maskSize: "contain",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskPosition: "center",
-                    maskPosition: "center",
-                  }}
-                />
-                <div className="absolute inset-[22%] overflow-hidden rounded-full border border-white/10 bg-ink-800">
+                {/* Uróboros simple: la serpiente es el anillo; cola delgada, cabeza persiguiéndola y píxeles en el hueco */}
+                <svg aria-hidden="true" viewBox="0 0 100 100" className="spin-slow absolute inset-[4%] overflow-visible">
+                  <g fill="none" strokeLinecap="round" className="stroke-cycle-400">
+                    <path d="M86.77 80.85 A48 48 0 0 1 78.94 88.29" strokeWidth={0.41} />
+                    <path d="M78.94 88.29 A48 48 0 0 1 69.65 93.79" strokeWidth={0.53} />
+                    <path d="M69.65 93.79 A48 48 0 0 1 59.36 97.08" strokeWidth={0.64} />
+                    <path d="M59.36 97.08 A48 48 0 0 1 48.60 97.98" strokeWidth={0.75} />
+                    <path d="M48.60 97.98 A48 48 0 0 1 37.91 96.45" strokeWidth={0.87} />
+                    <path d="M37.91 96.45 A48 48 0 0 1 27.84 92.58" strokeWidth={0.98} />
+                    <path d="M27.84 92.58 A48 48 0 0 1 18.88 86.54" strokeWidth={1.10} />
+                    <path d="M18.88 86.54 A48 48 0 0 1 11.50 78.66" strokeWidth={1.21} />
+                    <path d="M11.50 78.66 A48 48 0 0 1 6.07 69.33" strokeWidth={1.32} />
+                    <path d="M6.07 69.33 A48 48 0 0 1 2.86 59.02" strokeWidth={1.44} />
+                    <path d="M2.86 59.02 A48 48 0 0 1 2.03 48.26" strokeWidth={1.55} />
+                    <path d="M2.03 48.26 A48 48 0 0 1 3.64 37.58" strokeWidth={1.66} />
+                    <path d="M3.64 37.58 A48 48 0 0 1 7.59 27.53" strokeWidth={1.78} />
+                    <path d="M7.59 27.53 A48 48 0 0 1 13.68 18.61" strokeWidth={1.80} />
+                    <path d="M13.68 18.61 A48 48 0 0 1 21.62 11.29" strokeWidth={1.80} />
+                    <path d="M21.62 11.29 A48 48 0 0 1 30.99 5.93" strokeWidth={1.80} />
+                    <path d="M30.99 5.93 A48 48 0 0 1 41.32 2.79" strokeWidth={1.80} />
+                    <path d="M41.32 2.79 A48 48 0 0 1 52.09 2.05" strokeWidth={1.80} />
+                    <path d="M52.09 2.05 A48 48 0 0 1 62.76 3.73" strokeWidth={1.80} />
+                    <path d="M62.76 3.73 A48 48 0 0 1 72.78 7.75" strokeWidth={1.80} />
+                    <path d="M72.78 7.75 A48 48 0 0 1 81.65 13.91" strokeWidth={1.80} />
+                    <path d="M81.65 13.91 A48 48 0 0 1 88.91 21.90" strokeWidth={1.80} />
+                    <path d="M88.91 21.90 A48 48 0 0 1 94.21 31.31" strokeWidth={1.80} />
+                    <path d="M94.21 31.31 A48 48 0 0 1 97.27 41.66" strokeWidth={1.80} />
+                  </g>
+                  <g transform="translate(97.27 41.66) rotate(440) scale(1.7)"><path d="M-2.4 -0.9 C-1.2 -1.9 1.6 -2 3.4 -0.6 L4.4 -0.2 L3 0.3 L4.2 0.9 L2.6 1.1 C1 1.9 -1.2 1.8 -2.4 0.9 Z" className="fill-cycle-400" /><circle cx="1.6" cy="-0.75" r="0.38" className="fill-ink-950" /></g>
+                  <rect x="96.57" y="57.64" width="1.4" height="1.4" className="fill-cycle-400" /><rect x="94.00" y="67.48" width="1.0" height="1.0" className="fill-cycle-400" /><rect x="90.97" y="73.40" width="1.2" height="1.2" className="fill-cycle-400" />
+                </svg>
+                <div className="absolute inset-[15%] overflow-hidden rounded-full border border-white/10 bg-ink-800">
                   <Image
                     src={profile.photo}
                     alt={`Retrato de ${profile.name}`}
                     width={768}
                     height={1088}
                     priority
-                    sizes="(min-width: 1024px) 14rem, 10rem"
+                    sizes="(min-width: 1024px) 15rem, 11rem"
                     className="h-full w-full object-cover object-top grayscale-[35%]"
                   />
                 </div>
