@@ -11,6 +11,7 @@ export const profile = {
   github: "https://github.com/SaysBen",
   linkedin: "https://linkedin.com/in/adonay-benjamin-culebro-garcia-6204ba358/",
   resumeUrl: "/CV_Adonay_Culebro.pdf",
+  resumeUrlEn: "/CV_Adonay_Culebro_EN.pdf",
   photo: "/perf.jpg",
 };
 

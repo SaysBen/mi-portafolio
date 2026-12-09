@@ -642,9 +642,17 @@ export default function Home() {
                 <a
                   href={profile.resumeUrl}
                   download
-                  className="flex items-center gap-3 rounded-2xl border border-white/15 px-5 py-4 font-semibold text-white transition-colors hover:border-cycle-400 hover:text-cycle-300 sm:col-span-2"
+                  className="flex items-center gap-3 rounded-2xl border border-white/15 px-5 py-4 font-semibold text-white transition-colors hover:border-cycle-400 hover:text-cycle-300"
                 >
-                  <Download size={18} aria-hidden="true" /> Descargar CV
+                  <Download size={18} aria-hidden="true" /> CV en español
+                </a>
+                <a
+                  href={profile.resumeUrlEn}
+                  download
+                  hrefLang="en"
+                  className="flex items-center gap-3 rounded-2xl border border-white/15 px-5 py-4 font-semibold text-white transition-colors hover:border-cycle-400 hover:text-cycle-300"
+                >
+                  <Download size={18} aria-hidden="true" /> CV in English
                 </a>
               </div>
 
