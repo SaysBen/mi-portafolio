@@ -88,7 +88,7 @@ export const experience = [
 export const education = {
   school: "Universidad Autónoma de San Luis Potosí · Facultad de Ciencias",
   degree: "Ingeniería Física · titulado por tesis",
-  period: "2021 – 2025",
+  period: "2021 – 2026",
   desc: "Enfoque en física computacional, ciencia de datos y cómputo de alto rendimiento.",
 };
 
