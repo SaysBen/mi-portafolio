@@ -656,12 +656,6 @@ export default function Home() {
                 </a>
               </div>
 
-              <p className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-ink-400">
-                <span className="flex items-center gap-1.5">
-                  <MapPin size={13} aria-hidden="true" /> {profile.location}
-                </span>
-                <span>Español nativo · Inglés TOEFL ITP 470</span>
-              </p>
             </div>
             <div data-reveal style={d(120)}>
               <AsciiBlackHole />
