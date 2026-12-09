@@ -4,11 +4,13 @@ import "@fontsource-variable/outfit";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import { SITE_URL, profile, publication, thesis } from "./data";
+import Intro from "./Intro";
+import RevealObserver from "./RevealObserver";
 import "./globals.css";
 
-const title = `${profile.shortName} | Ingeniero Físico · Ciencia de datos, HPC y web`;
+const title = `${profile.name} | Ingeniero Físico · Ciencia de datos, IA y HPC`;
 const description =
-  "Ingeniero Físico (UASLP) que trabaja con ciencia de datos, computación científica y desarrollo web. Tesis y artículo sobre Sb₂Te₃ por TDDFT, proyectos en HPC y sitios en producción con Next.js. Fundador de Uruboros.";
+  "Ingeniero Físico (UASLP) enfocado en ciencia de datos, programación e IA aplicada. Dos años de cómputo de alto rendimiento en el LNS, tesis y artículo en 2D Materials sobre Sb₂Te₃ por TDDFT.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: SITE_URL,
-    siteName: profile.shortName,
+    siteName: profile.name,
     images: [{ url: "/perf.jpg", width: 768, height: 1088, alt: profile.name }],
     locale: "es_MX",
     type: "profile",
@@ -49,8 +51,7 @@ const jsonLd = {
     email: `mailto:${profile.email}`,
     sameAs: [profile.github, profile.linkedin],
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Autónoma de San Luis Potosí" },
-    worksFor: { "@type": "Organization", name: "Uruboros", url: "https://uruboros.vercel.app" },
-    knowsAbout: ["Ciencia de datos", "Computación de alto rendimiento", "DFT", "TDDFT", "Next.js", "Python"],
+    knowsAbout: ["Ciencia de datos", "Machine learning", "Computación de alto rendimiento", "DFT", "TDDFT", "Python", "SQL"],
   },
   hasPart: [
     {
@@ -71,9 +72,17 @@ const jsonLd = {
   ],
 };
 
+// Corre antes del primer pintado (patrón de Next "Preventing flash before hydration").
+// data-js habilita los reveals; data-intro="play" solo en la primera visita de la
+// sesión y sin "reducir movimiento". Failsafe: sin hidratación en 3.5 s, todo visible.
+const bootScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");var m="skip";try{var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&!sessionStorage.getItem("acg-intro")){m="play";sessionStorage.setItem("acg-intro","1")}}catch(e){}d.setAttribute("data-intro",m);setTimeout(function(){if(!window.__revealReady)d.removeAttribute("data-js")},3500)})()`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX">
+    <html lang="es-MX" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <body>
         <a
           href="#contenido"
@@ -81,6 +90,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Saltar al contenido
         </a>
+        <Intro />
+        <RevealObserver />
         {children}
         <script
           type="application/ld+json"
