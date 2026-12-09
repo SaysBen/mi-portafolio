@@ -1,12 +1,10 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { Fira_Code } from 'next/font/google';
+import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 
-const firaCode = Fira_Code({ subsets: ['latin'] });
-
+// Animación ASCII original del portafolio, reestilizada al acento cycle.
 const frames = [
-  // Frame 0
   `
 . . . . 1 0 . . . . . . . . 0 1 . . . .
 . . 0 . . . . . . 1 0 . . . . . . 1 . .
@@ -18,9 +16,7 @@ const frames = [
 . . 0 . . . . 1 . . . . 0 . . . . 1 . .
 . . . . 0 1 . . . . . . . . 1 0 . . . .
 . 1 . . . . . . 0 1 . . . . . . 0 . . .
-. . . . 1 0 . . . . . . . . 0 1 . . . .
-  `,
-  // Frame 1
+. . . . 1 0 . . . . . . . . 0 1 . . . .`,
   `
 . . 1 . . . . . 0 1 0 1 . . . . . 0 . .
 . 0 . . . 1 . . . . . . . . 0 . . . 1 .
@@ -32,171 +28,105 @@ const frames = [
 . 1 . . . . 0 . . . . . . 1 . . . . 0 .
 . . . 1 . . . 0 1 . . 1 0 . . . 0 . . .
 . 0 . . . 0 . . . . . . . . 1 . . . 1 .
-. . 0 . . . . . 1 0 1 0 . . . . . 1 . .
-  `,
-  // Frame 2
+. . 0 . . . . . 1 0 1 0 . . . . . 1 . .`,
   `
 . 0 . . 1 . . 0 . . . . 1 . . 0 . . 1 .
 1 . . 0 . . 1 . 0 1 0 1 . 1 . . 1 . . 0
 . . 1 . . 0 . 1 . . . . 0 . 1 . . 0 . .
 . 0 . . 1 . . . 0 1 0 1 . . . 0 . . 1 .
 . . 0 . . 1 0 . . . . . . 1 0 . . 1 . .
-1 . . 0 . . . 1 0 @ 0 1 . . . 1 . . 0
+1 . . 0 . . . 1 0 @ 0 1 . . . 1 . . 0 .
 . . 1 . . 0 1 . . . . . . 0 1 . . 0 . .
 . 0 . . 1 . . . 1 0 1 0 . . . 1 . . 1 .
 . . 0 . . 1 . 0 . . . . 1 . 0 . . 1 . .
 0 . . 1 . . 0 . 1 0 1 0 . 0 . . 1 . . 1
-. 1 . . 0 . . 1 . . . . 0 . . 1 . . 0 .
-  `,
-  // Frame 3
+. 1 . . 0 . . 1 . . . . 0 . . 1 . . 0 .`,
   `
 . . . 0 1 0 . . . . . . . . 1 0 1 . . .
-. 1 . . . . 1 0 1 0 1 0 1 . . . . 0 .
-. . 0 . 1 . . . . . . . . . 0 . 1 . .
-0 . . 1 . . 0 1 0 . 1 0 1 . . 0 . . 1
-. 1 . . 0 1 . . . . . . . 1 0 . . 1 .
-. . 0 . 1 . . 0 1 @ 1 0 . . 1 . 0 . .
-. 1 . . 0 1 . . . . . . . 1 0 . . 0 .
-1 . . 0 . . 1 0 1 . 0 1 0 . . 1 . . 1
-. . 1 . 0 . . . . . . . . . 1 . 0 . .
-. 0 . . . . 0 1 0 1 0 1 0 . . . . 1 .
-. . . 1 0 1 . . . . . . . . 0 1 0 . . .
-  `,
-  // Frame 4
+. 1 . . . . 1 0 1 0 1 0 1 . . . . 0 . .
+. . 0 . 1 . . . . . . . . . 0 . 1 . . .
+0 . . 1 . . 0 1 0 . 1 0 1 . . 0 . . 1 .
+. 1 . . 0 1 . . . . . . . 1 0 . . 1 . .
+. . 0 . 1 . . 0 1 @ 1 0 . . 1 . 0 . . .
+. 1 . . 0 1 . . . . . . . 1 0 . . 0 . .
+1 . . 0 . . 1 0 1 . 0 1 0 . . 1 . . 1 .
+. . 1 . 0 . . . . . . . . . 1 . 0 . . .
+. 0 . . . . 0 1 0 1 0 1 0 . . . . 1 . .
+. . . 1 0 1 . . . . . . . . 0 1 0 . . .`,
   `
-. . . . . . 1 0 1 0 1 0 . . . . . .
-. . . 1 0 . . . . . . . . 0 1 . . .
-. . 0 . . 1 0 1 . 1 0 1 . . 1 . .
-. 1 . . 0 . . . . . . . . 1 . . 0 .
-. . 0 . 1 . 0 1 @ 1 0 . 0 . . 1 .
-. 1 . . 0 . . . . . . . . 1 . . 0 .
-. . 0 . . 1 0 1 . 1 0 1 . . 1 . .
-. . . 1 0 . . . . . . . . 0 1 . . .
-. . . . . . 0 1 0 1 0 1 . . . . . .
-  `,
-  // Frame 5
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . 1 0 1 0 1 0 . . . . . . . .
+. . . . 1 0 . . . . . . . 0 1 . . . . .
+. . . 0 . . 1 0 1 . 1 0 1 . . 1 . . . .
+. . 1 . . 0 . . . . . . . 1 . . 0 . . .
+. . 0 . 1 . 0 1 @ # @ 1 0 . 0 . 1 . . .
+. . 1 . . 0 . . . . . . . 1 . . 0 . . .
+. . . 0 . . 1 0 1 . 1 0 1 . . 1 . . . .
+. . . . 1 0 . . . . . . . 0 1 . . . . .
+. . . . . . 0 1 0 1 0 1 . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .`,
   `
-. . . . . . . . . . . . . .
-. . . 0 1 0 1 0 1 . . .
-. . 1 . . . . . . 0 . .
-. 0 . . 1 0 1 0 . . 1 .
-. 1 . 0 1 . . 0 1 . 0 .
-. 0 . 1 0 .  . 1 0 . 1 .
-. 1 . 0 1 . . 0 1 . 0 .
-. 0 . . 1 0 1 0 . . 1 .
-. . 1 . . . . . . 0 . .
-. . . 1 0 1 0 1 0 . . .
-. . . . . . . . . . . . . .
-  `,
-  // Frame 6
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . 1 0 1 0 1 . . . . . . . .
+. . . . . . 0 . . . . . 1 . . . . . . .
+. . . . . 1 . . @ @ @ . . 0 . . . . . .
+. . . . . 0 . @ # # # @ . 1 . . . . . .
+. . . . . 1 . . @ @ @ . . 0 . . . . . .
+. . . . . . 0 . . . . . 1 . . . . . . .
+. . . . . . . 1 0 1 0 1 . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .`,
   `
-. . . . . . . . . .
-. . 1 0 1 0 . .
-. 0 . . . . 1 .
-. 1 . 0@0 . 0 .
-. 0 . @#@ . 1 .
-. 1 . 0@0 . 0 .
-. 0 . . . . 1 .
-. . 1 0 1 0 . .
-. . . . . . . . . .
-  `,
-   // Frame 7
-  `
-. . . . . . . . . .
-. . 0 1 0 1 . .
-. 1 . . . . 0 .
-. 0 . 1@1 . 1 .
-. 1 . @#@ . 0 .
-. 0 . 1@1 . 1 .
-. 1 . . . . 0 .
-. . 0 1 0 1 . .
-. . . . . . . . . .
-  `,
-  // Frame 8
-  `
-. . . . . . . . . . . .
-. . . 1 0 1 0 . . .
-. . 1 . 0 1 . 0 . .
-. 0 . 1 . . 1 . 1 .
-. 1 . 0 . . 0 . 0 .
-. 0 . 1 . . 1 . 1 .
-. . 1 . 0 1 . 0 . .
-. . . 0 1 0 1 . . .
-. . . . . . . . . . . .
-  `,
-    // Frame 9
-  `
-. . . . . . . . . .
-. . 0 1 0 1 . .
-. 0 . . . . 1 .
-. 1 . 0 1 0 . 0 .
-. 0 . 1 . 1 . 1 .
-. 1 . 0 1 0 . 0 .
-. 0 . . . . 1 .
-. . 1 0 1 0 . .
-. . . . . . . . . .
-  `,
-   // Frame 10
-  `
-. . . . . . . . . .
-. . 1 0 1 0 . .
-. 1 . . . . 0 .
-. 0 . 1@1 . 1 .
-. 1 . @#@ . 0 .
-. 0 . 1@1 . 1 .
-. 1 . . . . 0 .
-. . 0 1 0 1 . .
-. . . . . . . . . .
-  `,
-    // Frame 11
-  `
-. . . . . . . . . .
-. . . . . . . . . .
-. . * . * . * . .
-. . . * . * . . .
-. . * . @ . * . .
-. . . * . * . . .
-. . * . * . * . .
-. . . . . . . . . .
-. . . . . . . . . .
-  `
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . * . * . * . . . . . . . .
+. . . . . . . . * . * . . . . . . . . .
+. . . . . . . * . @ . * . . . . . . . .
+. . . . . . . . * . * . . . . . . . . .
+. . . . . . . * . * . * . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . .`,
 ];
 
-const AsciiBlackHole = () => {
-    const [frame, setFrame] = useState(0);
-  
-    useEffect(() => {
-      const interval = setInterval(() => {
-        setFrame((prev) => (prev + 1) % frames.length);
-      }, 180);
-      return () => clearInterval(interval);
-    }, []);
-  
-    return (
-     
-      <div className="w-full h-96 flex flex-col items-center justify-center mt-12 mb-12 bg-white rounded-xl border border-gray-200 relative overflow-hidden shadow-sm">
-        
-        {/* Gradiente profundidad sobre el blanco */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-500/5 to-transparent pointer-events-none" />
-  
-        {/* Contenedor fijo para la animación */}
-        <div className="h-64 flex items-center justify-center z-10 mb-8">
-          <pre 
-            className={`text-sm leading-[1.1] text-center whitespace-pre bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-fuchsia-500 to-indigo-600 ${firaCode.className}`}
-            style={{ 
-              textShadow: '0 0 20px rgba(167, 139, 250, 0.2), 0 0 2px rgba(0, 0, 0, 0.1)' 
-            }}
-          >
-            {frames[frame]}
-          </pre>
-        </div>
-  
-        {/* Título fijo en la parte inferior */}
-        <p className={`absolute bottom-6 text-[11px] text-gray-400 tracking-[0.3em] uppercase ${firaCode.className} animate-pulse z-10`}>
-          Quantum Data Singularity
-        </p>
+export default function AsciiBlackHole() {
+  const [frame, setFrame] = useState(0);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) setPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setFrame((f) => (f + 1) % frames.length), 220);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  return (
+    <div className="scanlines relative flex h-full min-h-72 flex-col items-center justify-center rounded-3xl border border-white/10 bg-ink-900">
+      <pre
+        aria-hidden="true"
+        className="font-mono text-[11px] leading-[1.15] text-cycle-400 sm:text-xs"
+        style={{ textShadow: "0 0 18px rgb(52 211 153 / 0.35)" }}
+      >
+        {frames[frame]}
+      </pre>
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-ink-400">
+        <span>Quantum data singularity</span>
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          className="flex items-center gap-1.5 rounded-full px-2 py-1 text-ink-300 transition-colors hover:text-white"
+          aria-label={playing ? "Pausar animación" : "Reproducir animación"}
+        >
+          {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+          {playing ? "Pausa" : "Play"}
+        </button>
       </div>
-    );
-  };
-  
-  export default AsciiBlackHole;
+    </div>
+  );
+}
