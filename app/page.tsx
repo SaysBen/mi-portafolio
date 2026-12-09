@@ -192,10 +192,11 @@ export default function Home() {
                   <span className="text-cycle-400">con la física como base.</span>
                 </p>
                 <p className="hero-in mt-6 max-w-2xl leading-relaxed text-ink-300 md:text-lg" style={d(280)}>
-                  Pasé más de dos años automatizando simulaciones de primeros principios en el Laboratorio Nacional de Supercómputo y
-                  midiendo propiedades ópticas en un laboratorio de elipsometría. De ahí salieron mi tesis y un artículo en{" "}
-                  <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning, y busco lo mismo en un clúster que
-                  en un análisis de negocio: datos limpios, resultados validados y código que otra persona pueda correr.
+                  Durante más de dos años automaticé simulaciones de primeros principios en el Laboratorio Nacional de
+                  Supercómputo y medí propiedades ópticas en un laboratorio de elipsometría. De ese trabajo salieron mi tesis y
+                  un artículo en <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning, y en un clúster o
+                  en un análisis de negocio cuido lo mismo: datos limpios, resultados validados y código que cualquiera pueda
+                  volver a ejecutar.
                 </p>
                 <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={d(360)}>
                   <a
