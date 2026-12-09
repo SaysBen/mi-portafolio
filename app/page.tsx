@@ -192,7 +192,7 @@ export default function Home() {
                   <span className="text-cycle-400">con la física como base.</span>
                 </p>
                 <p className="hero-in mt-6 max-w-2xl leading-relaxed text-ink-300 md:text-lg" style={d(280)}>
-                  Pasé dos años automatizando simulaciones de primeros principios en el Laboratorio Nacional de Supercómputo y
+                  Pasé más de dos años automatizando simulaciones de primeros principios en el Laboratorio Nacional de Supercómputo y
                   midiendo propiedades ópticas en un laboratorio de elipsometría. De ahí salieron mi tesis y un artículo en{" "}
                   <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning, y busco lo mismo en un clúster que
                   en un análisis de negocio: datos limpios, resultados validados y código que otra persona pueda correr.
@@ -294,8 +294,8 @@ export default function Home() {
             <SectionHead
               n="02"
               label="Experiencia"
-              title="Dos laboratorios, dos años en cada uno."
-              intro="Ambos puestos fueron como asistente de investigación del programa SNI de SECIHTI, en paralelo: uno de cómputo de alto rendimiento y otro de óptica experimental."
+              title="Dos laboratorios en paralelo."
+              intro="Como asistente de investigación del programa SNI de SECIHTI trabajé al mismo tiempo en cómputo de alto rendimiento y en óptica experimental, de 2024 a 2026."
             />
 
             <ol className="mt-14 grid gap-6 lg:grid-cols-2">

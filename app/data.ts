@@ -16,7 +16,7 @@ export const profile = {
 
 export const heroFacts = [
   { k: "Formación", v: "Ingeniero Físico, UASLP" },
-  { k: "Supercómputo", v: "2 años en el LNS" },
+  { k: "Supercómputo", v: "Más de 2 años en el LNS" },
   { k: "Publicación", v: "2D Materials, 2026" },
 ];
 
@@ -60,7 +60,7 @@ export const experience = [
       "Laboratorio Nacional SECIHTI con sede en la BUAP, Puebla. Opera la supercomputadora Cuetlaxcoapan; trabajé en ella de forma remota, por SSH.",
     role: "Asistente de investigación · cómputo de alto rendimiento",
     funding: "Programa SNI · SECIHTI",
-    period: "sep 2024 – sep 2026",
+    period: "ene 2024 – sep 2026",
     items: [
       "Diseñé y ejecuté el flujo de cálculo completo para la monocapa de Sb₂Te₃: relajación DFT, híbridos B3LYP y Gau-PBE, G₀W₀, BSE y TDDFT-LRC, en seis niveles de deformación y dos polarizaciones.",
       "Automaticé el envío y seguimiento de trabajos con scripts en Bash y archivos de Slurm/PBS, con ejecución paralela MPI y OpenMP.",
