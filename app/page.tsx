@@ -192,7 +192,7 @@ export default function Home() {
                   <span className="text-cycle-400">con la física como base.</span>
                 </p>
                 <p className="hero-in mt-6 max-w-2xl leading-relaxed text-ink-300 md:text-lg" style={d(280)}>
-                  Durante más de dos años automaticé simulaciones de cálculos de primeros principios en el Laboratorio Nacional de
+                  Durante más de dos años automaticé simulaciones basadas en cálculos de primeros principios en el Laboratorio Nacional de
                   Supercómputo y medí propiedades ópticas en un laboratorio de elipsometría. De ese trabajo salieron mi tesis y
                   un artículo en <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning.
                 </p>
