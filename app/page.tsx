@@ -612,16 +612,16 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="group flex items-center justify-between gap-3 rounded-2xl bg-cycle-500 px-5 py-4 text-ink-950 transition-colors hover:bg-cycle-400 sm:col-span-2"
+                  className="group flex items-center justify-between gap-3 rounded-2xl bg-cycle-500 px-4 py-4 text-ink-950 sm:px-5 transition-colors hover:bg-cycle-400 sm:col-span-2"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <Mail size={20} aria-hidden="true" className="shrink-0" />
-                    <span className="truncate font-semibold">{profile.email}</span>
+                    <span className="break-all text-[13px] font-semibold sm:text-base">{profile.email}</span>
                   </span>
-                  <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight size={18} aria-hidden="true" className="hidden shrink-0 transition-transform sm:block group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   href={profile.linkedin}
@@ -644,7 +644,7 @@ export default function Home() {
                   download
                   className="flex items-center gap-3 rounded-2xl border border-white/15 px-5 py-4 font-semibold text-white transition-colors hover:border-cycle-400 hover:text-cycle-300 sm:col-span-2"
                 >
-                  <Download size={18} aria-hidden="true" /> Descargar CV (PDF, 1 página)
+                  <Download size={18} aria-hidden="true" /> Descargar CV
                 </a>
               </div>
 
