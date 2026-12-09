@@ -46,7 +46,7 @@ export const capabilities = [
   {
     n: "D",
     title: "Física computacional y HPC",
-    desc: "La base de todo lo anterior. Sé de dónde salen los números de una simulación de primeros principios, qué aproximaciones los afectan y cuánto cuesta cada nivel de precisión en horas de cómputo.",
+    desc: "La base de todo lo anterior. Sé de dónde salen los números de una simulación de cálculos de primeros principios, qué aproximaciones los afectan y cuánto cuesta cada nivel de precisión en horas de cómputo.",
     proof: "Tesis y artículo sobre Sb₂Te₃ con DFT, G₀W₀, BSE y TDDFT",
     tools: ["HPC · MPI / OpenMP", "Slurm / PBS", "Quantum ESPRESSO", "Yambo", "ASE", "DFT · GW · BSE · TDDFT", "SOLCORE", "AESTIMO"],
   },
