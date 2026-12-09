@@ -604,7 +604,7 @@ export default function Home() {
               <div>
                 <span className="eyebrow">06 / Contacto</span>
                 <h2 className="mt-5 text-4xl font-semibold leading-[1] tracking-tighter text-white md:text-6xl">
-                  Trabajemos juntos en <span className="text-cycle-400">algo que valga la pena medir.</span>
+                  Construyamos algo <span className="text-cycle-400">que valga la pena medir.</span>
                 </h2>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
                   Busco oportunidades en ciencia de datos, desarrollo de software e IA aplicada, donde pueda llevar el rigor de
