@@ -194,9 +194,11 @@ export default function Home() {
                 <p className="hero-in mt-6 max-w-2xl leading-relaxed text-ink-300 md:text-lg" style={d(280)}>
                   Durante más de dos años automaticé simulaciones de primeros principios en el Laboratorio Nacional de
                   Supercómputo y medí propiedades ópticas en un laboratorio de elipsometría. De ese trabajo salieron mi tesis y
-                  un artículo en <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning, y en un clúster o
-                  en un análisis de negocio cuido lo mismo: datos limpios, resultados validados y código que cualquiera pueda
-                  volver a ejecutar.
+                  un artículo en <em>2D Materials</em>. Trabajo con Python, SQL y modelos de machine learning.
+                </p>
+                <p className="hero-in mt-4 max-w-2xl leading-relaxed text-ink-300 md:text-lg" style={d(320)}>
+                  Ya sea en un clúster o en un proyecto, cuido lo mismo: datos limpios, resultados validados y código que
+                  cualquiera pueda volver a ejecutar.
                 </p>
                 <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={d(360)}>
                   <a
