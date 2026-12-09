@@ -232,7 +232,9 @@ export default function Home() {
                 <div aria-hidden="true" className="spin-slow-reverse absolute inset-0 rounded-full border border-dashed border-white/15" />
                 <div aria-hidden="true" className="absolute inset-[7%] rounded-full border border-cycle-500/30" />
                 <div aria-hidden="true" className="spin-slow absolute inset-[7%]">
-                  <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cycle-400" />
+                  <span className="absolute left-1/2 top-0 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink-950 sm:h-10 sm:w-10">
+                    <Image src="/uruboros-logo.png" alt="" width={40} height={40} className="h-7 w-7 invert sm:h-8 sm:w-8" />
+                  </span>
                 </div>
                 <div className="absolute inset-[15%] overflow-hidden rounded-full border border-white/10 bg-ink-800">
                   <Image
