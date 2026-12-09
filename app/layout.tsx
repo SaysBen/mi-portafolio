@@ -63,8 +63,9 @@ const jsonLd = {
     {
       "@type": "Thesis",
       name: thesis.title,
+      url: `${SITE_URL}${thesis.pdf}`,
       inSupportOf: "Ingeniería Física",
-      datePublished: thesis.year,
+      datePublished: "2026-10",
       sourceOrganization: { "@type": "CollegeOrUniversity", name: "Universidad Autónoma de San Luis Potosí" },
     },
   ],

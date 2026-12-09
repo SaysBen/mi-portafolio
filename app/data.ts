@@ -20,8 +20,10 @@ export const thesis = {
   title: "Estudio computacional de las propiedades ópticas de 2D-Sb₂Te₃ mediante TDDFT",
   degree: "Tesis de licenciatura en Ingeniería Física",
   institution: "Facultad de Ciencias, Universidad Autónoma de San Luis Potosí",
-  year: "2026",
+  year: "Octubre 2026",
   advisors: ["Dr. Oscar Ruiz Cigarrillo", "Dr. Raúl Eduardo Balderas Navarro"],
+  pdf: "/Tesis_Adonay_Culebro_Sb2Te3.pdf",
+  pdfInfo: "PDF · 59 páginas · 11 MB",
   summary:
     "Calculé cómo cambian las propiedades electrónicas y ópticas de una monocapa de Sb₂Te₃ cuando se estira en una sola dirección. Estirarla hasta 5 % reduce su brecha de energía de forma casi lineal y hace que absorba la luz de manera distinta según la polarización, así que es un material que se puede ajustar mecánicamente.",
   results: [
@@ -132,9 +134,9 @@ export const researchProjects: Project[] = [
   },
   {
     title: "Predicción óptica en guías de onda",
-    kind: "Colaboración",
-    desc: "Colaboré en la red neuronal multisalida de Oscar Pimentel para propiedades ópticas de guías de onda. Hice una prueba independiente con regresión ridge en NumPy sobre el mismo dataset como control (R² > 0.97).",
-    tags: ["Python", "NumPy", "TensorFlow", "Fotónica"],
+    kind: "Colaboración · 2025 – 2026",
+    desc: "Prueba independiente sobre la red neuronal multisalida de Oscar Pimentel, que predice parámetros ópticos de guías de onda para biosensores. Hice una regresión ridge en NumPy, sin TensorFlow, sobre el mismo dataset real (incluida la lectura del tensor HDF5 sin h5py) y obtuve R² > 0.97 en Neff, Keff y pérdidas con un split 80/20.",
+    tags: ["Python", "NumPy", "HDF5", "Fotónica"],
     link: "https://github.com/SaysBen/waveguide-optical-nn-prediction",
     image: { src: "/projects/waveguide-nn.png", width: 1950, height: 600, light: true },
   },

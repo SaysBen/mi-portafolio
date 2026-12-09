@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Header from "./Header";
 import AsciiBlackHole from "./AsciiBlackHole";
@@ -264,7 +264,7 @@ export default function Home() {
                 </p>
                 <h3 className="mt-3 text-2xl font-semibold leading-tight text-white md:text-3xl">{thesis.title}</h3>
                 <p className="mt-3 text-sm text-ink-400">
-                  {thesis.institution}. Asesores: {thesis.advisors.join(" y ")}.
+                  {thesis.institution}. Directores: {thesis.advisors.join(" y ")}.
                 </p>
                 <p className="mt-8 text-lg leading-relaxed text-ink-200">{thesis.summary}</p>
                 <p className="mt-5 leading-relaxed text-ink-300">{thesis.behind}</p>
@@ -275,11 +275,18 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="mt-8 flex flex-wrap gap-2">
-                  <ExtLink href={thesis.repo} primary>
-                    Inputs y scripts
-                  </ExtLink>
+                  <a
+                    href={thesis.pdf}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-cycle-500 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-cycle-400"
+                  >
+                    <FileText size={15} aria-hidden="true" /> Leer la tesis
+                  </a>
+                  <ExtLink href={thesis.repo}>Inputs y scripts</ExtLink>
                   <ExtLink href={`https://doi.org/${publication.doi}`}>Artículo derivado</ExtLink>
                 </div>
+                <p className="mt-3 font-mono text-[11px] text-ink-400">{thesis.pdfInfo}</p>
               </div>
 
               <div className="flex flex-col gap-4">
